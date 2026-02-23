@@ -143,7 +143,7 @@ export const validateFormula = (
   if (valueCheck.type !== selectedVariable.type) {
     return {
       valid: false,
-      error: `Type mismatch: variable expects ${selectedVariable.type}, but got ${valueCheck.type}`,
+      error: `Incompatible types for operator "${operator}": can't be applied to a value of type ${selectedVariable.type} on the left side and a value of type ${valueCheck.type} on the right side`,
     };
   }
 

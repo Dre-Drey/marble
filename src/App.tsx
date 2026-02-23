@@ -2,6 +2,7 @@ import { useState } from "react";
 import { variables, operators } from "./utils/rules";
 import { validateFormula } from "./utils/rules";
 import "./App.css";
+import { Check } from "lucide-react";
 
 const variablesOptions = [
   {
@@ -60,11 +61,14 @@ function App() {
         />
       </div>
       {/* // Display if the formula is valid or not and if not which error it is */}
-      <p>
-        {validationResult?.valid === true
-          ? "Formula is valid"
-          : validationResult?.error}
-      </p>
+        {validationResult?.valid === true ? (
+          <div className="valid-formula">
+            <Check className="check-icon" />
+            Formula is valid
+          </div>
+        ) : (
+          <p className="error">{validationResult?.error}</p>
+        )}
     </>
   );
 }
