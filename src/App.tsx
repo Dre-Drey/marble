@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { variables, operators } from "./utils/const";
 import { validateFormula } from "./utils/rules";
-import "./App.css";
+
 import { Check } from "lucide-react";
+import "./App.css";
 
 const variablesOptions = [
   {
