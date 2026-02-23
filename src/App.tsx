@@ -26,12 +26,7 @@ function App() {
   const [operator, setOperator] = useState<string | null>(null);
   const [inputValue, setInputValue] = useState<string | null>(null);
 
-  const validationResult =
-    variable && operator && inputValue !== null
-      ? validateFormula(variable, operator, inputValue)
-      : null;
-
-  const isFormIncomplete = !variable || !operator || inputValue === null;
+  const validationResult = validateFormula(variable, operator, inputValue);
 
   return (
     <>
@@ -62,9 +57,6 @@ function App() {
           onChange={(e) => setInputValue(e.target.value)}
         />
       </div>
-      {isFormIncomplete && (
-        <p className="error">Variable, operator et valeur are required.</p>
-      )}
       {validationResult?.valid === true ? (
         <div className="valid-formula">
           <Check className="check-icon" />
