@@ -31,6 +31,8 @@ function App() {
       ? validateFormula(variable, operator, inputValue)
       : null;
 
+  const isFormIncomplete = !variable || !operator || inputValue === null;
+
   return (
     <>
       <h1>Formula builder</h1>
@@ -60,6 +62,11 @@ function App() {
           onChange={(e) => setInputValue(e.target.value)}
         />
       </div>
+      {isFormIncomplete && (
+        <p className="error">
+          Variable, operator et valeur are required requis.
+        </p>
+      )}
       {validationResult?.valid === true ? (
         <div className="valid-formula">
           <Check className="check-icon" />

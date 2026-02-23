@@ -48,6 +48,7 @@ export const validateFormula = (
   operator: string,
   value: string,
 ) => {
+  console.log(variable);
   // error 1: variable or operator is missing
   if (!variable || !operator || !value) {
     return { valid: false, error: "Variable, operator and value are required" };
