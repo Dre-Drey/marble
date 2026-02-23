@@ -63,9 +63,7 @@ function App() {
         />
       </div>
       {isFormIncomplete && (
-        <p className="error">
-          Variable, operator et valeur are required requis.
-        </p>
+        <p className="error">Variable, operator et valeur are required.</p>
       )}
       {validationResult?.valid === true ? (
         <div className="valid-formula">

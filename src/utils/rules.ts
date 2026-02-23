@@ -44,9 +44,9 @@ export const checkValueType = (
 };
 
 export const validateFormula = (
-  variable: string,
-  operator: string,
-  value: string,
+  variable: string | null,
+  operator: string | null,
+  value: string | null,
 ) => {
   console.log(variable);
   // error 1: variable or operator is missing
