@@ -1,0 +1,72 @@
+import { useState } from "react";
+import { variables, operators } from "./utils/rules";
+import { validateFormula } from "./utils/rules";
+import "./App.css";
+
+const variablesOptions = [
+  {
+    name: "--choose a variable",
+    value: "",
+    type: "",
+  },
+  ...variables,
+];
+
+const operatorsOptions = [
+  {
+    name: "--choose an operator",
+    value: "",
+  },
+  ...operators,
+];
+
+function App() {
+  const [variable, setVariable] = useState<string | null>(null);
+  const [operator, setOperator] = useState<string | null>(null);
+  const [inputValue, setInputValue] = useState<string | null>(null);
+
+  const validationResult =
+    variable && operator && inputValue !== null
+      ? validateFormula(variable, operator, inputValue)
+      : null;
+
+  return (
+    <>
+      <h1>Formula builder</h1>
+      <div className="container">
+        <label htmlFor="variable-selector">Choose a variable</label>
+        <select
+          id="variable-selector"
+          onChange={(e) => setVariable(e.target.value)}
+        >
+          {variablesOptions.map((variable) => (
+            <option value={variable.value}>{variable.name}</option>
+          ))}
+        </select>
+        <label htmlFor="operator-selector">Choose an operator</label>
+        <select
+          id="operator-selector"
+          onChange={(e) => setOperator(e.target.value)}
+        >
+          {operatorsOptions.map((operator) => (
+            <option value={operator.value}>{operator.name}</option>
+          ))}
+        </select>
+        <label>Enter a value</label>
+        <input
+          type="text"
+          required
+          onChange={(e) => setInputValue(e.target.value)}
+        />
+      </div>
+      {/* // Display if the formula is valid or not and if not which error it is */}
+      <p>
+        {validationResult?.valid === true
+          ? "Formula is valid"
+          : validationResult?.error}
+      </p>
+    </>
+  );
+}
+
+export default App;
