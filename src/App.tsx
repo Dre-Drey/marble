@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { variables, operators } from "./utils/rules";
+import { variables, operators } from "./utils/const";
 import { validateFormula } from "./utils/rules";
 import "./App.css";
 import { Check } from "lucide-react";
@@ -60,15 +60,14 @@ function App() {
           onChange={(e) => setInputValue(e.target.value)}
         />
       </div>
-      {/* // Display if the formula is valid or not and if not which error it is */}
-        {validationResult?.valid === true ? (
-          <div className="valid-formula">
-            <Check className="check-icon" />
-            Formula is valid
-          </div>
-        ) : (
-          <p className="error">{validationResult?.error}</p>
-        )}
+      {validationResult?.valid === true ? (
+        <div className="valid-formula">
+          <Check className="check-icon" />
+          Formula is valid
+        </div>
+      ) : (
+        <p className="error">{validationResult?.error}</p>
+      )}
     </>
   );
 }
